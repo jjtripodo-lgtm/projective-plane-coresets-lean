@@ -1,0 +1,35 @@
+{
+  "challenge_module": "ProjectiveChallenge",
+  "solution_module": "ProjectiveSolution",
+  "theorem_names": [
+    "Projective.flags_iff_farthest",
+    "Projective.flags_iff_amplitude",
+    "Projective.flags_iff_zero",
+    "Projective.affine_of_flags",
+    "Projective.flags_bands_iff_probability",
+    "Projective.complex_flags_lower",
+    "Projective.complex_catalogue_lower",
+    "Projective.real_flags_lower",
+    "Projective.real_catalogue_lower",
+    "Projective.projective_equivalence",
+    "Projective.flags_reduction",
+    "Projective.probability_reduction",
+    "Projective.real_upper_bounds",
+    "Projective.complex_upper_bounds",
+    "Projective.from_incidence",
+    "Projective.from_sparse",
+    "Projective.from_lattice",
+    "Projective.real_incidence",
+    "Projective.complex_incidence",
+    "Projective.theorem1",
+    "Projective.theorem2",
+    "Projective.theorem7",
+    "Projective.real_two_radii",
+    "Projective.complex_two_radii"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

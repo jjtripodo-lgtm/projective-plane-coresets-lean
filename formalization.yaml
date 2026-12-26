@@ -1,0 +1,153 @@
+version: "v0.8"
+project:
+  name: "Farthest-point coresets in the real and complex projective planes"
+  description: >
+    We prove the two-radius incidence bound for arbitrary fixed positive
+    coordinate, shift and gap constants and the sharp exponents in Theorems
+    1, 2 and 7. The real and complex exponents are 3/2 and 3 for separated
+    flags, projective farthest distance, minimum absolute overlap and affine
+    distance. For minimum probability they are 3/4 and 3/2, including
+    unrestricted queries. All powers allow arbitrary positive slack.
+  authors:
+    - name: "John Tripodo"
+      github: "jjtripodo-lgtm"
+      orcid: "0009-0006-9180-4953"
+  responsible_maintainers:
+    - name: "John Tripodo"
+      github: "jjtripodo-lgtm"
+  license: "Apache-2.0"
+  license_status: "Apache-2.0 standalone Lean package; paper CC BY 4.0."
+classification:
+  arxiv: ["math.MG", "math.CO", "math.NT"]
+sources:
+  - title: "Farthest-point coresets in the real and complex projective planes"
+    authors: ["John Tripodo"]
+    type: paper
+    relationship: formalizes
+    note: "Manuscript, 26 December 2026, in paper/main.tex. Unconditional Theorems 1, 2 and 7 and Lemma 3."
+  - title: "The sharp exponent for the minimal distance problem"
+    authors: ["Cosmin Pohoata"]
+    type: paper
+    relationship: adapts
+    url: "https://arxiv.org/abs/2607.20422v2"
+    note: "Corollary 4.2 and the trace construction. We count a largest equal-trace class and treat both fields."
+  - title: "Lower bounds for incidences"
+    authors: ["Alex Cohen", "Cosmin Pohoata", "Dmitrii Zakharov"]
+    relationship: adapts
+    type: paper
+    url: "https://arxiv.org/abs/2409.07658"
+    note: "Real incidence upper method and scalar path lemma. No import of these theorems as axioms."
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI ChatGPT and Codex agents developed, checked, repaired and integrated the mathematical arguments and Lean sources."
+  notes: "Primarily AI-generated; none personally checked and understood by a human. Independent AI audit is not human verification."
+review:
+  status: agent-reviewed
+  notes: "Fresh automated reviews and local protected comparison of all 24 targets passed; con-ron and advisory NanoDa accepted the same solution export. No independent human review is asserted. No Palomar registration is implied."
+status:
+  scope: "24 declarations in comparator.json. The last seven include both fixed and arbitrary constants in Lemma 3 and all three unconditional sharp theorems."
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  sorry_count: 0
+  sorry_in_definitions: 0
+  notes: "Counts refer to the solution. The separate Challenge has 24 statement placeholders as permitted by Comparator."
+  known_gaps:
+    - "Smooth reception deadlines, finite-plane motivation and sphere comparison are outside scope."
+alignment:
+  statements:
+  - source: Theorems 1 and 2. Farthest-distance exponent iff flag exponent.
+    lean: Projective.flags_iff_farthest
+    module: Equivalence
+    status: proved
+  - source: Theorems 1 and 2. Absolute-overlap exponent iff flag exponent.
+    lean: Projective.flags_iff_amplitude
+    module: Equivalence
+    status: proved
+  - source: Theorems 2 and 7. Zero-minimum squared exponent iff twice that exponent for flags.
+    lean: Projective.flags_iff_zero
+    module: Equivalence
+    status: proved
+  - source: Theorem 1. Transfer to affine queries, including unbounded offsets.
+    lean: Projective.affine_of_flags
+    module: Equivalence
+    status: proved
+  - source: Theorem 7. Joint equivalence for unrestricted and zero minima with the positive-band condition.
+    lean: Projective.flags_bands_iff_probability
+    module: Equivalence
+    status: proved
+  - source: Theorem 2. Complex lower bound only.
+    lean: Projective.complex_flags_lower
+    module: ComplexResults
+    status: proved
+  - source: Theorems 1 and 7. Complex lower bounds only.
+    lean: Projective.complex_catalogue_lower
+    module: ComplexResults
+    status: proved
+  - source: Theorem 2. Real lower bound only.
+    lean: Projective.real_flags_lower
+    module: Results
+    status: proved
+  - source: Theorems 1 and 7. Real lower bounds only.
+    lean: Projective.real_catalogue_lower
+    module: Results
+    status: proved
+  - source: Theorem 1 iff Theorem 2.
+    lean: Projective.projective_equivalence
+    module: Results
+    status: proved
+  - source: Theorem 2 iff the two numerical flag upper estimates.
+    lean: Projective.flags_reduction
+    module: Results
+    status: proved
+  - source: Theorem 7 iff Theorem 2 and both positive-band estimates.
+    lean: Projective.probability_reduction
+    module: Results
+    status: proved
+  - source: Theorems 1, 2 and 7. Real upper exponents 2 and 1, with slack.
+    lean: Projective.real_upper_bounds
+    module: Bounds
+    status: proved
+  - source: Theorems 1, 2 and 7. Complex upper exponents 4 and 2, with slack.
+    lean: Projective.complex_upper_bounds
+    module: Bounds
+    status: proved
+  - source: Theorems 1, 2 and 7. Sharp implication conditional on the two bounded instances of Lemma 3.
+    lean: Projective.from_incidence
+    module: BandProof
+    status: proved
+  - source: Theorems 1, 2 and 7. Sharp implication conditional on two sparse tests.
+    lean: Projective.from_sparse
+    module: Coarse
+    status: proved
+  - source: Theorems 1, 2 and 7. Sharp implication conditional on two finite lattice estimates at every resolution.
+    lean: Projective.from_lattice
+    module: Lattice
+    status: proved
+  - source: Lemma 3, real specialization used in the applications.
+    lean: Projective.real_incidence
+    module: SharpIncidence
+    status: proved
+  - source: Lemma 3, complex specialization used in the applications.
+    lean: Projective.complex_incidence
+    module: SharpIncidence
+    status: proved
+  - source: Theorem 1. Farthest distance, minimum absolute overlap and affine queries in both fields.
+    lean: Projective.theorem1
+    module: SharpIncidence
+    status: proved
+  - source: Theorem 2. Sharp separated flag exponents in both fields.
+    lean: Projective.theorem2
+    module: SharpIncidence
+    status: proved
+  - source: Theorem 7. All minimum probabilities and the zero-minimum restriction in both fields.
+    lean: Projective.theorem7
+    module: SharpIncidence
+    status: proved
+  - source: Lemma 3. Real field, arbitrary fixed positive coordinate, shift and residual constants.
+    lean: Projective.real_two_radii
+    module: SharpIncidence
+    status: proved
+  - source: Lemma 3. Complex field, arbitrary fixed positive coordinate, shift and residual constants.
+    lean: Projective.complex_two_radii
+    module: SharpIncidence
+    status: proved

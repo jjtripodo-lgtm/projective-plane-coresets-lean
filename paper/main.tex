@@ -1,0 +1,895 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks,pdfauthor={John Tripodo},
+ pdftitle={Farthest-point coresets in the real and complex projective planes}]{hyperref}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\delta}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\osc}{\operatorname{osc}}
+\setlength{\emergencystretch}{3em}
+\title{Farthest-point coresets in the real and complex projective planes\\[4pt]
+\large Separated flags and minimum probabilities for qutrit tests}
+\author{John Tripodo\\ \small Independent researcher \quad ORCID 0009-0006-9180-4953}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many sites from a finite list must we keep to approximate the farthest distance at every query? For additive error $\eps$, the worst-case number is $\eps^{-3/2+o(1)}$ in the real projective plane and $\eps^{-3+o(1)}$ in the complex projective plane. We reduce the problem to counting points that each admit a line through them separated from every other point. A finite lattice argument and a finite selection of scales extend the method of Cohen, Pohoata and Zakharov to complex lines. A construction with one trace constraint adapts Pohoata's lower bound. For binary rank-one tests on pure complex qutrits, preserving the minimum pass probability at every state requires $\eps^{-3/2+o(1)}$ settings in the worst case. The exponent is the same if only zero minima matter. At positive minima a local packing estimate cancels the scale dependence of the complex incidence bound. The main results for both fields are formalized in Lean.
+\end{abstract}
+
+\section{Statements and scope}
+One query can certify that a setting is indispensable. We count how many settings can each have such a witness, then use that count to choose one subset before the query is known.
+
+Write $\F=\R$ or $\C$, $h=\dim_{\R}\F$, and equip $\F\PP^2$ with
+$d([u],[v])=\arccos|\ip uv|$ for unit representatives (Hermitian convention over $\C$).
+For each finite nonempty list $S$, put $A_S(x)=\max_{s\in S}d(x,s)$.
+The quantity $C(\eps)$ is the supremum over lists of the minimum size of an original nonempty sublist $T$ with $A_T\ge A_S-\eps$ everywhere. We call $T$ an additive farthest-point coreset. Repetitions can be removed. In the reception interpretation all emission times are equal. We count retained observations with no restriction on computation time.
+
+\begin{theorem}\label{main}
+For either field,
+\[
+ \lim_{\eps\downarrow0}\frac{\log C(\eps)}{\log(1/\eps)}=\frac{3h}2 .
+\]
+The same holds for preserving $\min_{s\in S}|\ip xs|$ from above to additive error $\eps$ and for preserving the minimum distance from points in a fixed unit box of $\F^2$ to every affine $\F$-line. In the last formulation one retains points.
+\end{theorem}
+
+For orientation, the exponents for the two objectives are
+\[
+\begin{array}{lcc}
+\text{Worst-case retained settings} & \R\PP^2 & \C\PP^2\\ \hline
+\text{Farthest distance or minimum amplitude} & 3/2 & 3\\
+\text{Minimum squared amplitude (Theorem~\ref{prob})} & 3/4 & 3/2
+\end{array}
+\]
+At zero the error in the second row is the square of the amplitude error. Away from zero we need an additional packing argument. Our costs are uniform over the specified query set, and each retained setting comes from the given catalogue.
+
+The incidence statement behind the result is as follows. Constants in the box and distance normalizations have no effect on these exponents.
+\begin{theorem}\label{flags}
+In a bounded unit box in $\F^2$, let $P_h(\dd)$ be the maximum number of point--line pairs $(p_i,L_i)$ with $p_i\in L_i$ and $\dist(p_i,L_j)>\dd$ whenever $i\ne j$. Then
+$P_h(\dd)=\dd^{-3h/2+o(1)}$.
+\end{theorem}
+
+\paragraph{Prior work and contribution.}
+For $h=1$, Theorem~\ref{flags} follows from Cohen, Pohoata and Zakharov \cite[Cor.~1.2]{cpz} and Pohoata \cite[Cor.~4.2]{poh}. We treat both fields to identify the extra work for $h=2$. Our estimate for changing the incidence radius allows arbitrary clustering. The complex tube estimates of Tammen and Zhang \cite{tz} impose spacing conditions. Orponen and Rutar \cite{or} study a related problem with real rays. Our construction adapts the trace method of \cite{poh}, which also discusses higher-dimensional extensions. For comparison, Agarwal, Har-Peled and Varadarajan \cite{ahv} study Euclidean extent measures, and Park and Vigneron \cite{pv} consider additive farthest queries in hyperbolic space.
+
+\paragraph{Why expect three?}
+In the Desarguesian plane $\mathrm{PG}(2,q^2)$, with $q$ a prime power, the Hermitian unital has $q^3+1$ tangent flags with no cross incidences. A complex line has real codimension two, suggesting the heuristic substitution $Q=q^2\sim\dd^{-2}$. The finite bound $Q^{3/2}+1$ then predicts exponent three. The proof in the continuum uses no finite-field discretization.
+
+We recall the Bruen--Thas bound for tangency sets in the spectral form of Bishnoi, Mattheus and Schillewaert \cite[Section 3, Remark 3.1]{bms}. Selecting a tangent through each chosen point is equivalent to an induced matching. See also \cite{match}.
+For a projective plane of order $Q$, the incidence matrix $B$ satisfies $BB^t=QI+\mathbf 1\mathbf 1^t$. Put $v=Q^2+Q+1$. For an induced matching of size $n$, subtract the constant component of the two indicator vectors. Cauchy--Schwarz on their orthogonal complements yields
+\[
+ (Q+1)n^2/v-n\le\sqrt Q\,n(1-n/v),
+\]
+or $n\le Q^{3/2}+1$. For sharpness in $\mathrm{PG}(2,q^2)$, take isotropic points of the diagonal Hermitian form in three variables over $\mathbb F_{q^2}$. In the affine chart the two norms sum to $-1$. The norm has one preimage at zero and $q+1$ at each nonzero value, giving $2(q+1)+(q-2)(q+1)^2=q^3-q$ affine points. There are $q+1$ at infinity. The polar line at each point contains no other isotropic point, since a totally isotropic two-space cannot fit into its one-dimensional orthogonal complement. This checks sharpness there, independent of the continuum proof.
+
+\section{From flags to queries}
+Call a list isolated at margin $r$ if each of its sites beats every other site by more than $r$ at some private query. A list of that kind forces retention of every entry at tolerance $r$.
+Conversely let $M(r)$ bound the size of any such list. For $n$ finite queries choose an optimizer for each query. Draw an arrow $i\to j$ if the optimizer for $i$ serves $j$ within $r$ of its optimum, including loops. While $u$ queries remain, let $b$ be the largest outdegree in their induced graph. A vertex of indegree at most its outdegree exists by summing degrees. Select it and delete its incoming and outgoing neighbors, including itself. Repeating on the residual graph deletes at most $2b$ vertices per selection. The selected queries have distinct optimizers isolated at margin $r$, so $u\le 2bM(r)$.
+
+Return to the $u$ queries and retain the optimizer of a vertex with largest outdegree. Repeating this greedy choice reduces the uncovered count by a factor at most $1-1/(2M(r))$ per step. Thus $2M(r)$ choices suffice to halve it, and $2M(r)(1+\lfloor\log_2 n\rfloor)$ suffice for $n\ge1$. Use an $\eps/4$-net and $r=\eps/2$ for two 1-Lipschitz envelopes. The compact projective plane has a net of polynomial size by its finite smooth charts.
+
+A query $x$ gives the projective line $x^\perp$. The deficit $\pi/2-d(x,s)$ is exactly the distance from $s$ to this line. Move the line by a real or unitary rotation taking the orthogonal projection of the optimizing site, normalized with aligned phase, to the site. With zero projection take any unit vector of the line. The rotation through angle $\theta$ in the resulting orthonormal two-frame moves every projective point by at most $\theta$ (the real part of the lifted inner product is at least $\cos\theta$). Thus the line now contains its site and misses all the others by more than $r$.
+
+Keep a largest third of the sites in one chart $(z,1)$ with $|z_j|\le1$. A rotated line has equation $a z+b=0$, $\|(a,b)\|=1$, $a\ne0$. Cross distances in the affine chart are $|az+b|/\|a\|>\sin r$. This gives the upper bound by Theorem~\ref{flags}. Since sine is increasing and 1-Lipschitz on $[0,\pi/2]$, an amplitude gap greater than $r$ forces a deficit gap greater than $r$. Conversely normalize $(z,1)$ and the conjugate line coefficients with $\|a\|=1$. Since the lines meet the box, both normalization factors are bounded. Diagonal overlaps are zero and cross overlaps are at least a constant times $\dd$, proving both lower bounds for sufficiently large fixed $\dd/\eps$.
+
+For affine queries translate each query line parallel onto its optimizing site. The displacement equals the minimum and every other isolated site remains farther than $r$. To justify a polynomial net for unbounded offsets, let $\|z\|\le B$ and rotate the line equation so the distance is $|t+az|$ with $\|a\|=1$, $t\ge0$. For $t>2B$ the difference between $|t+az|-t$ and $\Re(az)$ is at most $B^2/(t-B)$ by rationalization. Truncate at $2B+16B^2/\eps$, using the common additive shift, and net the remaining parameters finely enough that each cost changes by at most $\eps/4$ in total including truncation. The converse is immediate from isolated flags.
+
+\section{Lower bound at every scale}
+Let $K$ be totally real of degree $d$, arbitrarily large by taking real cyclotomic subfields. Put $E=K$ over $\R$ and $E=K(i)$ over $\C$. Fix an embedding into $\F$, write the bar for the involution fixing $K$ (identity in the real case), and use one embedding over each real embedding of $K$. We take $y,a$ in $2\mathcal O_E$ with all indicated absolute values at most $M,M^2$ respectively and impose the single rational equation $\operatorname{Tr}_{E/\mathbb Q}a=0$. The count satisfies
+\[
+ \#\{(y,a)\}\asymp_E M^{hd}\,M^{2(hd-1)}=M^{3hd-2}
+\]
+by lattice counting. Indeed the embedding lattice has real dimension $hd$. The trace kernel is a rank $hd-1$ lattice in its hyperplane since the trace has nonzero discrete image. Counting in dilates of fixed neighborhoods of zero gives the assertion, including rank zero.
+
+Set $x=(a+y\bar y)/2$ and use point $(y,x)$ and line $X=x+\bar y(Y-y)$. These lines are complex linear in the variable $Y$ even though their slopes use conjugation. For a second point the residual is
+\[
+ D=x-x'+\bar y(y'-y),\qquad
+ 2D=a-a'-(y'-y)\overline{(y'-y)}+\bar y y'-y\bar y'.
+\]
+The last two mixed terms have trace zero together. Thus $D=0$ forces $y'=y$ by positivity of the trace of a nonzero squared modulus, then $a'=a$. The parameterization is injective. The algebraic integer $D$ has every indicated modulus $\le4M^2$. Its nonzero absolute norm is the product of their $h$-th powers, giving
+$|D|\ge(4M^2)^{-(d-1)}$ in the chosen embedding.
+Divide the first and second coordinates by $M,M^2$, respectively. Positions are bounded and slopes at most one, so cross distances are at least $c_d M^{-2d}$. A fixed affine similarity fits the unit box. Choose $M$ the integer part of $(c_d/(2\dd))^{1/(2d)}$ with the similarity absorbed. For fixed $E$ and every sufficiently small $\dd$ this proves
+\[
+ P_h(\dd)\ \ge\ c'_E\dd^{-3h/2+1/d}.
+\]
+Take the lower limit first, then let $d$ grow. This extends the trace mechanism of \cite{poh}. Over the complex field the single trace equation costs one rational dimension.
+
+\paragraph{Sphere check.}
+On $S^3\subset\C^2$ use the complex tangent $\ip pz=1$ at $p$. The gap to $q$ is $|1-\ip pq|$. At $p=(1,0)$ write $q=(e^{it}\sqrt{1-|w|^2},w)$ with $w\in\C$. For small gaps this is comparable to $|t|+|w|^2$, so a cap of gap $r$ has area comparable to $r^2$. Caps obey the quasi-triangle bound with constant two by decomposing along an intermediate vector and bounding the orthogonal product by $2\sqrt{r_1r_2}$. Packing and maximal covering give precisely order $\dd^{-2}$ for this tangent construction. The number-field construction escapes that restriction.
+
+\section{One incidence estimate for both objectives}
+We use a point $(a,b)$ with a slope $c$ in two ways. The \emph{exact} line through it has intercept $b-ca$. The \emph{test} line has intercept $b-ca+e$, where the error $e$ is part of the data. A flag means the triple $(a,b,c)$. Write $R(u,w,v)$ for a box centered at $(a_0,b_0,c_0)$ given by
+\[
+ |a-a_0|\le u,\qquad |c-c_0|\le w,\qquad
+ |b-b_0-c_0(a-a_0)|\le v,\qquad uw\le v.
+\]
+We place the horizontal and slope scales first throughout.
+
+\begin{lemma}[Two incidence radii]\label{gap}
+Take a finite indexed list of flags in a fixed bounded region and numbers $0<r<1$, $J\ge1$. Suppose
+\begin{enumerate}
+\item $|e_i|\le C_0r$ and every test line misses every point, including its own, by vertical residual at least $c_0r$.
+\item every $R(u,w,r)$ with $u,w\le1$ and $uw=r$ contains at most $J$ flags, counting multiplicity.
+\end{enumerate}
+For each $\zeta>0$ the list has size at most $C_\zeta Jr^{-3h/2-\zeta}$, with the constants allowed to depend on $c_0,C_0>0$ and the coordinate bounds.
+\end{lemma}
+
+\begin{proof}[Deduction of the upper bound in Theorem~\ref{flags}]
+Keep at least half the pairs by swapping axes if necessary so that slopes have modulus at most one. All off-diagonal vertical residuals then exceed $\dd$. Translate every intercept by $\dd/2$. The diagonal residuals now have modulus $\dd/2$ and the others still exceed $\dd/2$. Set $r=\dd/8$. Two flags in the same product-$r$ box would have original cross residual
+\[
+ |b_j-b_i-c_i(a_j-a_i)|\le 2r+2uw=4r<\dd.
+\]
+Thus Lemma~\ref{gap} applies with $J=1$ and $c_0=C_0=4$. This shift lets us prove just one estimate, with zero incidences at the final scale in both applications.
+\end{proof}
+
+\paragraph{Plan of the proof of Lemma~\ref{gap}.}
+Count near incidences between independently sampled points and test
+lines, dividing by the volume scale of the residual cutoff. At a small
+enough radius this average is zero. We bound how much it can change
+in one halving, then use counts of occupied boxes to find a region and
+a starting radius where the initial average is too large to disappear.
+The exponent $3h/2$ enters through the one-halving estimate.
+
+
+\subsection*{Changing the incidence radius on a lattice}
+We use a finite analogue of the high--low estimate of Cohen, Pohoata and
+Zakharov \cite[Theorem 1.7 and Appendix A.1]{cpz}. The key step is to
+translate the slope and intercept to change the residuals at two points by prescribed
+amounts. This transfers two differences of sharp cutoffs to a single
+weight on the slope.
+
+Let $\mu,\nu$ be probability measures on finite indexed lists of points
+$p=(a,b)$ and lines $\ell=(c,d)$, respectively. Write
+$z_p(\ell)=b-ca-d$ and count indices separately in all sums. In either
+parameter space use the maximum of the two field moduli as norm, and let
+$m_\mu(s),m_\nu(s)$ denote the largest masses of balls of radius $s$.
+Rational coordinates mean elements of $\mathbb Q$ over $\R$ and of
+$\mathbb Q(i)$ over $\C$.
+
+\begin{lemma}[One halving]\label{hl}
+Suppose that $|a|,|b|,|c|\le6$, $|d|\le30$.
+Fix $0<w\le1$ and an integer $m\ge1$. At the radii
+$s_k=w2^{-k}$, $0\le k\le m$, there are averages
+\[
+ B(s)=\sum_{p,\ell}\mu_p\nu_\ell\, W_s(p,\ell),\qquad
+ s^{-h}\mathbf 1_{\{|z_p(\ell)|\le250s\}}\le W_s(p,\ell)
+ \le s^{-h}\mathbf 1_{\{|z_p(\ell)|\le1000s\}}.
+\]
+For each $s=s_k$ with $k<m$,
+\[
+ |B(s)-B(s/2)|\lesssim s^{-3h/2}
+ \sqrt{(1+\log(1/s))\,m_\mu(s)m_\nu(s)}
+\]
+with an absolute constant. If $B(s_m)=0$, then for some $k<m$ the
+same bound holds for $B(w)/m$ at $s=s_k$.
+\end{lemma}
+
+\begin{proof}
+First suppose all coordinates and $w$ are rational. Identify $\F$ with $\R^h$ and write $Q_s=[-s,s)^h$. Use one lattice
+$\Lambda=M^{-1}\mathbb Z^h$ for the entire chain. Choose $M$ divisible
+by the denominators of all real coordinates and radii, with
+$Ms_m\ge 100$. We include the denominators of some further translations
+specified below. Write $\int_\Lambda G$ for
+$M^{-2h}\sum_{(c,d)\in\Lambda^2}G(c,d)$. All sums used this way have
+finite support.
+
+Put $\phi_s(z)=s^{-h}\mathbf 1_{Q_{300s}}(z)$. Define $W_s(p,\ell)$
+as the average of $\phi_s(z_p(\ell+\theta))$ over uniform
+$\theta\in(Q_s\cap\Lambda)^2$. Such a translation changes the residual by
+at most $2s(|a|+1)\le14s$. Thus a residual of modulus at most $250s$
+stays inside $Q_{300s}$, and one of modulus greater than $1000s$ stays
+outside since $Q_{300s}$ lies in the ball of radius $600s$.
+
+\paragraph{Splitting the cubes.}
+Fix $s=s_k$, $k<m$, and put $\alpha=s/2$. Let $\nu_\alpha$ be the
+density relative to $\int_\Lambda$ of a line sampled from $\nu$ and
+translated uniformly at radius $\alpha$. Each translation cube contains
+$(2M\alpha)^{2h}$ lattice points. Only lines within $2\alpha=s$ of a
+given lattice site can reach it, so
+\[
+ \int_\Lambda\nu_\alpha=1,\qquad
+ \|\nu_\alpha\|_\infty\le (2\alpha)^{-2h}m_\nu(s).
+\]
+Split $Q_s$ into the disjoint translates $\alpha e+Q_\alpha$ with
+$e\in\{-1,1\}^h$. Thus a uniform translation at radius $s$ is a uniform
+translation at radius $\alpha$ plus an independent $\alpha(e,f)$, with
+$e,f$ independent uniform sign vectors. For another such vector $g$,
+the analogous split of $Q_{300s}$ gives
+$\phi_s(z)=\mathbb E_g\phi_\alpha(z-300\alpha g)$ since
+$2^{-h}\alpha^{-h}=s^{-h}$. Combining the two splits gives
+\begin{align*}
+ u&=\alpha(ea+f+300g),&
+ \psi_a(z)&=\mathbb E_{e,f,g}\big[\phi_\alpha(z-u)-\phi_\alpha(z)\big],\\
+ B(s)-B(\alpha)&=\int_\Lambda\nu_\alpha F,&
+ F(c,d)&=\sum_p\mu_p\psi_a(z_p(c,d)).
+\end{align*}
+The weight $\eta(c)=(100-|c|^2)_+^2$, where $x_+=\max(x,0)$, is at
+least one on the slope support of $\nu_\alpha$ since $|c|\le6+2\alpha$
+there. Cauchy--Schwarz for the probability density $\nu_\alpha$ gives
+\[
+ |B(s)-B(\alpha)|^2
+ \le (2\alpha)^{-2h}m_\nu(s)\int_\Lambda\eta(c)|F(c,d)|^2 .
+\]
+
+\paragraph{Two prescribed residuals.}
+Expanding the square gives $\sum_{p,p'}\mu_p\mu_{p'} K(p,p')$, where
+\[
+ K(p,p')=\int_\Lambda\eta(c)\psi_a(z_p(c,d))\psi_{a'}(z_{p'}(c,d)).
+\]
+Put $t=|a-a'|$. Since $|u|\le 614\alpha$, a nonzero summand requires
+$|c|\le10$ and both residuals $O(\alpha)$. In particular
+$|b-b'|\lesssim t+\alpha$. There are $O(M^h)$ possible slopes and then
+$O((M\alpha)^h)$ intercepts per slope. With
+$|\psi_a|\le\alpha^{-h}$ this gives $|K|\lesssim\alpha^{-h}$,
+which suffices for $t\le\alpha$ and includes repeated points.
+
+For $t>\alpha$ let $v$ be an independent shift defined as $u$ with
+$a'$ in place of $a$. The translation
+\[
+ \sigma=\frac{u-v}{a-a'},\qquad \tau=u-\sigma a
+\]
+satisfies $z_p(c+\sigma,d+\tau)=z_p(c,d)-u$, and the corresponding
+identity for $p'$ has shift $v$. Include in $M$ the denominators of
+$\sigma,\tau$ for every such pair, radius and sign choice, also allowing
+either shift to be replaced by zero. These finitely many rational
+coordinates are independent of $M$. On expanding both differences,
+translate the summation variables of each term by the corresponding
+$(\sigma,\tau)$. Both cutoffs then have unshifted arguments, and the
+weight becomes $\eta(c-\sigma)$. Thus, writing
+$\sigma_1=u/(a-a')$ and $\sigma_2=-v/(a-a')$,
+\begin{align*}
+ K(p,p')&=\int_\Lambda \phi_\alpha(z_p)\phi_\alpha(z_{p'})
+             \mathbb E_{u,v}\Delta\eta(c),\\
+ \Delta\eta(c)&=\eta(c-\sigma_1-\sigma_2)-\eta(c-\sigma_1)
+                       -\eta(c-\sigma_2)+\eta(c).
+\end{align*}
+Here $|\Delta\eta(c)|\lesssim(\alpha/t)^2$. Indeed both shifts are
+$O(\alpha/t)=O(1)$, so all four terms vanish outside a fixed ball.
+Inside it the elementary inequality
+\[
+ 0\le (x+y)_+^2-x_+^2-2x_+y\le y^2
+\]
+with $x=100-|c|^2$ and $y=2\Re(\bar c\,q)-|q|^2$ gives
+$\eta(c-q)=\eta(c)+4x_+\Re(\bar c\,q)+O(|q|^2)$ for the three shifts
+$q$. The constant and linear terms cancel.
+
+The unshifted cutoffs force $|(b-b')-c(a-a')|\lesssim\alpha$.
+Multiplication by $a-a'$ is a similarity of ratio $t$ in both fields,
+so there are $O((M\alpha/t)^h)$ possible slopes, and again
+$O((M\alpha)^h)$ intercepts per slope. Here $t\le12$ and
+$M\alpha\ge100$ absorb the additive ones in the lattice counts.
+After normalization this gives
+\[
+ |K|\lesssim M^{-2h}(M\alpha/t)^h(M\alpha)^h
+               \alpha^{-2h}(\alpha/t)^2=t^{-h}(\alpha/t)^2 .
+\]
+
+\paragraph{Summing over the second point.}
+Using $|b-b'|\lesssim t+\alpha$ on the support, the two bounds give
+\[
+ |K(p,p')|\lesssim\alpha^{-h}
+       (1+\|p-p'\|_\infty/\alpha)^{-h-2}.
+\]
+For each $p$ take the ball of radius $\alpha$ and successive shells
+with outer radii $2^j\alpha$, $j\ge1$. Covering by balls of radius $s$
+bounds their masses by $O(2^{2hj}m_\mu(s))$, taking $j=0$ for the
+first ball. The kernel contributes a factor $O(2^{-(h+2)j})$ beyond
+$\alpha^{-h}$. Since $h\le2$, each shell costs at most
+$O(\alpha^{-h}m_\mu(s))$. Bounded support gives $O(1+\log(1/s))$
+shells. Averaging also over $p$ yields
+\[
+ \int_\Lambda\eta |F|^2\lesssim
+ \alpha^{-h}(1+\log(1/s))m_\mu(s).
+\]
+Substitution in Cauchy--Schwarz proves the estimate. If the terminal
+average vanishes, telescoping gives a halving with absolute change at
+least $B(w)/m$.
+
+\paragraph{Removing the rationality assumption.}
+The construction actually gives the full weight up to $285s$ and
+zero beyond $614s$, by the bound $14s$ for the translation error.
+Choose a rational $w'\in[0.99w,w]$. Approximate each coordinate
+rationally within its prescribed bound and within $s_m$, finely enough
+that every residual changes by at most $s_m$. Preserve the indices
+and masses. At $s'=sw'/w$ use the rational weights $W'_{s'}$ and set
+$W_s=(w'/w)^h W'_{s'}$. The claimed cutoffs follow from
+$251s\le285s'$ and $999s>614s'$. Each ball for the perturbed data at
+radius $s'$ pulls back into a ball of radius $2s$, covered by boundedly
+many balls of radius $s$. Thus the one-halving estimate persists, and
+the same telescoping argument applies.
+\end{proof}
+
+\section{Counting occupied cells}\label{sec:branch}
+Suppose Lemma~\ref{gap} fails for some $\zeta>0$. Fix
+\[
+ 3/2<A<A'<\min(2,3/2+\zeta/h).
+\]
+At arbitrarily small $r$ there are then lists of size at least
+$Jr^{-hA'}$, since for scales bounded below finitely many boxes suffice.
+We first eliminate multiplicity, then find a region where no product
+box is too rich. The remaining argument uses counts from a single finite
+list at a time.
+
+\paragraph{Normalization and thinning.}
+Write $d_i=b_i-c_i a_i+e_i$. For an initial coordinate bound $L$ put
+$U=1+L+C_0$. Divide $a,c$ by $U$ and $b,d$ by $U^2$, keeping $r$.
+Now $|a|,|b|,|c|\le1$, $|e|\le r$ and all test residuals have modulus at
+least $r/H$ with $H=\max(1,U^2/c_0)$. A product box pulls back to a box
+enlarged by fixed factors, which still contains $O(J)$ flags. Indeed,
+subdivide the horizontal, slope and sheared vertical coordinates at a
+small fixed fraction of the original widths. When recentering at a
+member of a subcell the extra shear is the product of a slope difference
+and a horizontal difference, hence at most $r/2$ for fine enough
+subdivision. This also explains our use of fixed enlargements below.
+
+Call two indices close if $|\Delta a|,|\Delta c|\le1$ and both directed
+residuals for their \emph{exact} lines have modulus at most $r/4$.
+Subtracting the two slopes applied to the same displacement gives
+$|\Delta a||\Delta c|\le r/2$. The indices close to one flag lie in
+$O(1+\log(1/r))$ product boxes about it. Use $u=r$ for
+$|\Delta a|\le r$, and otherwise round $|\Delta a|$ up by at most a
+factor two along $r,2r,4r,\ldots,1$, taking $w=r/u$. Greedily keep a
+flag and remove all its close neighbors. The retained population $n$
+satisfies $nr^{hA}\to\infty$ along the examples.
+
+\paragraph{Zooming until the counts are bounded.}
+We allow $|a|,|b|\le1$, $|c|\le5$, $|e|\le20r$. A list with no
+distinct close pair has $n\lesssim r^{-2h}$, by gridding $a,b,c$ at
+side lengths $r/100,r/100,1/4$ respectively. While a box
+$R(u,5w,uw)$ with $u,w\le1$ and $uw\ge r$ contains more than
+$2n(uw)^{hA}$ flags, restrict to it. Here and below the notation for an
+enlarged box uses the same three inequalities as for $R$. With its
+center denoted by $(a_*,b_*,c_*)$, make the change
+\begin{equation}\label{zoom}
+ (a,b,c,d)\longmapsto
+ \left(\frac{a-a_*}{u},\frac{b-b_*-c_*(a-a_*)}{uw},
+       \frac{c-c_*}{w},\frac{d+c a_*-b_*}{uw}\right).
+\end{equation}
+Both exact and test residuals divide by $uw$. At the new scale
+$r/(uw)$ the same bounds hold and a close pair would pull back to a
+close pair. Each step more than doubles population times scale to the
+power $hA$, a quantity bounded by the initial population. The procedure
+stops. Denote the final scale by $\dd$, the final list by $X$ and its
+size again by $n$. Since $n\dd^{hA}\to\infty$ while $n\lesssim\dd^{-2h}$,
+we have $\dd\to0$. We have proved
+\begin{equation}\label{frost}
+ \#(X\cap R(u,5w,uw))\le2n(uw)^{hA}
+ \quad(\dd\le uw,\quad u,w\le1).
+\end{equation}
+
+\paragraph{Partitions at real scales.}
+For $p=(x,y,z)$ in
+$\mathcal D=\{(x,y,z)\in[0,1]^3:z\le x+y\}$ put
+$(u,w,v)=(\dd^x,\dd^y,\dd^z)$. Partition $a,c$ into half-open
+real-coordinate cubes of sides $u/2,w/2$. With $c_*$ the lower corner
+of the slope cube, partition $b-c_*a$ into cubes of side $v/2$.
+A cell lies in $R(u,w,v)$ by using the three lower corners, with
+$b_*$ adjusted by $c_*a_*$. A fixed enlargement of a box meets boundedly
+many cells. Indeed after fixing the horizontal and slope cubes the
+mismatch of shears across the horizontal range costs $O(uw)=O(v)$.
+
+Order indices coordinatewise. If $p\le q$, a $q$-cell meets $O(1)$
+$p$-cells and a $p$-cell meets
+$O(\dd^{-h\|q-p\|_1})$ $q$-cells. For the second count first fix a finer
+slope cube. The vertical range in its shear is still $O(v)$, so the
+three subdivision costs multiply. The intersection of a $p$-cell and
+a $q$-cell meets $O(1)$ cells at $p\vee q$, their coordinatewise maximum.
+Indeed recenter both at any common flag. The resulting common shear
+allows the smaller width in each coordinate.
+
+\paragraph{One list for all scales.}
+Fix an arbitrarily small $\eta>0$, and put $D=\dd^{-\eta}$. We claim
+there is a sublist $Y$ of size at least $n/D$ such that, writing $N_p$
+for its number of occupied cells at $p$, every such cell has relative
+mass at most $D/N_p$ in $Y$, simultaneously for every $p\in\mathcal D$.
+
+Choose a fixed integer $M$ with $3h/M<\eta/2$. At each admissible
+multiple of $1/M$ in the three coordinates, label every flag by the
+integer part of the base-two logarithm of the population of its cell in
+$X$. These positive populations are at most $n\lesssim\dd^{-2h}$.
+Keep a largest class with identical labels at all menu indices.
+The loss $n/|Y|$ is at most a fixed power of $1+\log(1/\dd)$, hence at
+most $D^{1/3}$ for small $\dd$. At a menu index $q$, original
+populations in the $N_q$ cells meeting $Y$ differ by at most a factor
+two. Each cell therefore has mass in $Y$ at most $2D^{1/3}/N_q$.
+Round any $p$ up in each coordinate to a menu index $q$. This preserves
+$z\le x+y$. Since $N_p\lesssim N_q$ and each $p$-cell meets
+$O(\dd^{-3h/M})$ $q$-cells, the claim follows.
+
+\paragraph{The branching inequalities.}
+Set
+\[
+ f(p)=\frac{\log(N_p/N_0)}{h\log(1/\dd)},\qquad F(x,y)=f(x,y,x+y)
+ \quad(x,y\ge0,\ x+y\le1).
+\]
+Here $N_0=O(1)$. With $\lambda=O(\eta)+O(1/\log(1/\dd))$ we have
+\begin{align}
+ -\lambda &\le f(q)-f(p)\le\|q-p\|_1+\lambda &&(p\le q),\label{increments}\\
+ f(p\vee q)+f(p\wedge q)&\le f(p)+f(q)+\lambda
+ &&(p\wedge q\in\mathcal D),\label{sub}\\
+ F(x,y)&\ge A(x+y)-\lambda.\label{growth}
+\end{align}
+The covering counts give \eqref{increments}. At product scales
+\eqref{frost} bounds each population by $2n\dd^{hA(x+y)}$, proving
+\eqref{growth} from $|Y|\ge n/D$.
+
+For \eqref{sub} put $l=p\wedge q$, $j=p\vee q$. Sample a uniform
+index of $Y$. Let $Z$ be its $l$-cell of mass $m$, and $k_p(Z)$ the
+number of $p$-cells it meets on $Y$. Then
+$\mathbb E[k_p(Z)/m]=\sum_Z k_p(Z)\lesssim N_p$ by bounded overlap.
+The same holds for $q$. By Markov's inequality one cell satisfies
+$k_p(Z)\lesssim mN_p$ and $k_q(Z)\lesssim mN_q$ together. Intersecting
+these finer cells and using the mass bound at $j$ gives
+\[
+ m\lesssim m^2 N_p N_q D/N_j,\qquad m\le D/N_l.
+\]
+Thus $N_jN_l\lesssim D^2 N_p N_q$, as required.
+
+\section{Selecting scales}
+We give a finite version of the effective-triple argument of Cohen, Pohoata and Zakharov \cite[Section~6]{cpz}. For a base $P=(x,y)$ in the closed triangle $x,y\ge0$, $x+y\le1$, write
+\[
+ f_P(u,v,w)=f(x+u,y+v,x+y+w)-F(P),\qquad
+ F_P(u,v)=f_P(u,v,u+v).
+\]
+Define
+\begin{align*}
+ b_P(t)&=f_P(t,t,t)-F_P(t,0)-F_P(0,t)+t,\\
+ E_P(s)&=(F_P(s,0)+F_P(0,s)-3s)/2,\qquad
+ D_P(t)=f_P(0,t,0).
+\end{align*}
+The starting count will involve $b_P(t)$, while the change at any subsequent scale will involve $E_P(s)$. We need a single choice of $P,t$ that works for all $s$.
+
+\begin{lemma}\label{eff}
+For $3/2<A<2$ there are $\lambda_*,\tau,\omega>0$ depending only on $A$ with the following property. Suppose $f$ satisfies the branching inequalities of the preceding section on all real scales with error $0\le\lambda\le\lambda_*$, with $f(0)=0$ and $F(x,y)\ge A(x+y)-\lambda$. Then some $P=(x,y)$ with $x,y\ge0$, $x+y\le1/8$ and some $\tau\le t\le1/8$ satisfy
+\begin{equation}\label{margin}
+ b_P(t)+E_P(s)\ge\omega\qquad(t\le s\le1-x-y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $a=(3/2+A)/2$ and put $\xi=(2a-3)/100$. Call a point $Q$ good to error $H$ if
+\[
+ F_Q(u,v)\ge a(u+v)-H
+\]
+for all $u,v\ge0$ keeping $Q+(u,v)$ in the triangle. For any prescribed $e>0$ we first find, up to interchanging the coordinates, an interval
+\begin{equation}\label{goodsegment}
+ Q_z=(X+z,Y+mz),\qquad 0\le z\le\ell/2,\qquad 0\le m\le1,
+\end{equation}
+whose points are good to error $e\ell$ and have coordinate sum at most $1/16$. We obtain $\ell_*\le\ell\le1/16$ with $\ell_*>0$ uniform in $f$. We will specify $e$ in terms of $\xi$ alone. The interchange preserves the hypotheses and both quantities in \eqref{margin}.
+
+\paragraph{A chain of approximate minimizers.}
+For the path step of \cite[Lemma~6.2]{cpz} we use a finite chain. Put
+\[
+ c=(A-a)/64,\qquad G(x,y)=F(x,y)-a(x+y).
+\]
+Take a large integer $n$ depending only on $A,e$ (the size condition is given below), set $w=c/n$ and require $\lambda\le w$. Start at $P_0=(0,0)$. Given $P_i$, let $S_i$ consist of points $U\ge P_i$ in the triangle with $\|U-P_i\|_1\ge w$. Choose $P_{i+1}\in S_i$ with
+\[
+ G(P_{i+1})\le\inf_{U\in S_i}G(U)+w.
+\]
+Every successor of $P_{i+1}$ belongs to $S_i$, so $P_{i+1}$ is good to error $w$. The lower bound on $F$ gives this property at the origin as well.
+
+Indeed, $G(U)\ge(A-a)\|U\|_1-\lambda$, so the infimum is bounded below. Whenever $\|P_i\|_1\le1/16$, comparison with $P_i+(0,w)$ gives
+\[
+ G(P_{i+1})-G(P_i)\le (2-a)w+\lambda+w\le3w.
+\]
+Thus through step $n$ we have $G(P_i)\le3c$ and $\|P_i\|_1\le(3c+w)/(A-a)\le1/16$, closing the induction. The step function $W(v)=P_{\lfloor nv\rfloor}$ on $[0,1]$ is coordinatewise nondecreasing and satisfies
+\begin{equation}\label{chainspan}
+ \|W(q)-W(p)\|_1\ge c(q-p)-w\qquad(0\le p<q\le1).
+\end{equation}
+
+\paragraph{A straight chord.}
+The speeds in the step parameter can be arbitrarily large. To control the chord of an interval $I=[p,q]$, write $v_I=(W(q)-W(p))/|I|$ and use the bounded convex function $\phi(u)=(1-u)_+^2$ on $u\ge0$. Set
+\[
+ \Phi(I)=\phi((v_I)_1)+\phi((v_I)_2),\qquad
+ \rho=\min(c/4,ec/100).
+\]
+We have $\Phi([0,1])\ge2(15/16)^2>3/2$ and $\Phi\le2$. Starting with $[0,1]$, replace $I$ by a subinterval of length at least $\rho|I|$ whenever this increases $\Phi$ by more than $\rho^3$. For an integer $M>\rho^{-3}$ the procedure stops within $M$ steps. The final $I$ has $|I|\ge\rho^M$ and both speeds at most $1/2$, since a larger speed would give $\Phi(I)\le1+1/4$.
+
+Every point on this chord lies within $D_0=\rho|I|$ in each coordinate of a value of $W$. To see this, split $I$ at fraction $\theta\in[\rho,1-\rho]$. For either coordinate let $p_0$ be its speed on $I$ and $u_1,u_2$ its speeds on the two pieces. Since $p_0=\theta u_1+(1-\theta)u_2$, the linear terms in the weighted average of
+\[
+ L(u)=\phi(u)-\phi(p_0)+2(1-p_0)(u-p_0)
+\]
+cancel. Here $L(u)=(u-p_0)^2$ for $u\le1$ and $L(u)\ge(1-p_0)^2\ge1/4$ for $u\ge1$. Summing these averages over both coordinates gives at most $\rho^3$ by the stopping rule. Hence $L(u_1)\le\rho^2$ in each coordinate and $|u_1-p_0|\le\rho$. Multiplying by $\theta|I|$ proves the claim using $W$ at the split. For the remaining fractions use the nearer endpoint, since both chord speeds are at most $1/2$.
+
+We take $n$ so large that $w\le\rho^{M+1}$, which ensures $w\le D_0$ for every possible final interval. By \eqref{chainspan} the chord has length $\ell$ in the sum norm satisfying
+\[
+ 1/16\ge\ell\ge c|I|/2\ge\ell_*:=c\rho^M/2.
+\]
+To transfer goodness to the chord, observe that
+$|F(U)-F(V)|\le4\|U-V\|_\infty+2\lambda$
+by comparing through the coordinatewise minimum in the triangle. For increments $(u,v)$ at a chord point, use $((u-2D_0)_+,(v-2D_0)_+)$ at the nearby chain point. These increments stay in the triangle, since either both vanish or the sum decreases by at least $2D_0$. The two endpoints differ by at most $3D_0$ in each coordinate. Comparing bases and endpoints and using $a<2$ shows that the chord is good to error
+\[
+ w+24D_0+4\lambda\le29D_0\le e\ell.
+\]
+The larger coordinate displacement is at least $\ell/2$, giving \eqref{goodsegment} after orienting the chord.
+
+\paragraph{Simultaneous averaging on the inclined interval.}
+We will bound $b$ along an entire geometric progression, leaving the choice of one of its scales free to control $E$. Put $q=1+\xi$. Choose positive integers $J_0,K,N$ successively and set $\beta,d$ so that
+\[
+ \xi q^{J_0}\ge q,\qquad \beta=\frac{\xi}{J_0+1},\qquad
+ \beta K\ge4,\qquad d=\frac{\xi^2}{K+1},\qquad
+ N\ge\frac{12(K+1)}{\xi}.
+\]
+Take
+\[
+ C=\frac{1}{4(1+N^3(K+1))},\qquad
+ B_0=\frac{C}{2^N q^K},\qquad \tau_0=B_0d^N,\qquad e=d\tau_0.
+\]
+Require also $\lambda\le e\ell_*$. Use $\eta=e\ell$ as a common error for goodness and the branching inequalities. Set $r=\max(m,d)$, so even for a horizontal interval the scales
+\[
+ t_{ijk}=B_0\ell\,r^i(1+r)^j q^k
+ \qquad(0\le i,j\le N,\ 0\le k\le K)
+\]
+belong to $[\tau_0\ell,C\ell]$. In particular $\eta\le dt_{ijk}$.
+
+For $t=t_{ijk}$ with $i,j<N$, take $0\le z\le\ell/4$, $Q=Q_z$ and $P=Q+(0,mt)$, so $P+(t,0)=Q_{z+t}$. All these bases and increments are admissible since $t\le\ell/4$. The defect
+\[
+ \Delta_P(t)=D_P(t)-D_{P+(t,0)}(t)+\eta
+\]
+is nonnegative by submodularity on the local triples $(0,t,0),(t,0,t)$. Also $-b_P(t)\le\Delta_P(t)$ since $F_P(0,t)\le D_P(t)+t+\eta$. Applying submodularity at $Q$ to $(0,(1+m)t,0),(0,mt,mt)$ gives
+\begin{align*}
+ D_P(t)&\le D_Q((1+m)t)-D_Q(mt)+\eta\\
+       &\le D_Q((1+r)t)-D_Q(rt)+(r-m)t+3\eta.
+\end{align*}
+The last line uses the two increment bounds. Write $g_z(u)=D_{Q_z}(u)/u$, which lies in $[-1,2]$ at every sampled scale since $-\eta\le D_{Q_z}(u)\le u+\eta$. Dividing by $t$ gives
+\begin{align*}
+ 0\le\frac{\Delta_P(t)}t
+ &\le(1+r)\big[g_z((1+r)t)-g_z(t)\big]+r\big[g_z(t)-g_z(rt)\big]\\
+ &\quad+g_z(t)-g_{z+t}(t)+5d.
+\end{align*}
+
+Use the same distribution of $z$ for every triple. For each index $v=(i,j,k)$ with $i,j<N$, $k\le K$, take an independent uniform integer $n_v$ in $\{0,\ldots,N-1\}$ and put $z=\sum_v n_v t_v$. Even with any one integer increased by one, this sum is at most $N^3(K+1)C\ell\le\ell/4$. For each fixed $k$, average over $i,j<N$ and all these integers. At fixed $z$ the first two differences telescope in $j,i$ respectively, costing at most $(2\cdot3+3)/N$. The last difference telescopes in the single integer $n_{ijk}$ with all the others fixed, costing at most $3/N$. Thus the average of the sum over $k$ of $\Delta_P(t)/t$ is at most
+\[
+ (K+1)(12/N+5d)\le6\xi.
+\]
+By nonnegativity one choice of $z,i,j$ works for every $k$. With $Q=Q_z$ and $t_k=t_{ijk}$ fixed by this choice, we have
+\begin{equation}\label{allscalesb}
+ b_{Q+(0,mt_k)}(t_k)\ge-6\xi t_k\qquad(0\le k\le K).
+\end{equation}
+
+\paragraph{Choosing the final scale.}
+Put $V(u)=F_Q(0,u)$ and $u_k=mt_k$. If $m\le\xi$, take $k=0$. Otherwise $\eta\le\xi^2 t_k\le\xi u_k$ for every $k$, so goodness and the increment bound give $a-\xi\le\sigma_k:=V(u_k)/u_k\le3$. Minimize $\sigma_k+\beta k$ over $0\le k\le K$. Comparison with $0$ gives $\beta k\le3$, hence $k+J_0\le K$. For $u_k\le v\le q^{J_0}u_k$ round up to the first $u_i\ge v$. Then $u_i\le qv$ and $\sigma_i\ge\sigma_k-\beta J_0\ge\sigma_k-\xi$. Consequently
+\[
+ V(v)\ge V(u_i)-2(u_i-v)-\eta\ge(\sigma_k-4\xi)v.
+\]
+
+For this choice in either case write $t=t_k$, $u=mt$ and $P=Q+(0,u)=(x,y)$. Take any $t\le s\le1-x-y$. Goodness at $Q$ gives
+\[
+ F_P(s,0)\ge a(s+u)-\eta-V(u),\qquad
+ F_P(0,s)=V(s+u)-V(u).
+\]
+If $u\le\xi s$, use $V(s+u)\ge a(s+u)-\eta$ and $V(u)\le2u+\eta$. The sum of the two increments is at least $2as-4u-4\eta\ge2as-8\xi s$.
+If $u>\xi s$, then $m>\xi$ and $s+u\le q^{J_0}u$. The slope bound above gives a sum of at least
+\[
+ 2as+(\sigma_k-a)(s-u)-4\xi(s+u)-\eta\ge2as-10\xi s,
+\]
+since $u\le s$. Thus $E_P(s)\ge25\xi s$ throughout. Together with \eqref{allscalesb} this gives $b_P(t)+E_P(s)\ge(2a-3)t/8$. We have $x+y\le1/16+t\le1/8$ and $\tau_0\ell_*\le t\le1/8$. Taking $\lambda_*=\min(w,e\ell_*)$, $\tau=\tau_0\ell_*$ and $\omega=(2a-3)\tau/8$ proves \eqref{margin}.
+\end{proof}
+
+\section{One intermediate radius proves the bound}
+\begin{proof}[Completion of the proof of Lemma~\ref{gap}]
+Take $\lambda_*,\tau,\omega$ from Lemma~\ref{eff}. Choose $\eta$ small
+enough that $5\eta<h\omega$ and the error in
+\eqref{increments}--\eqref{growth} is at most $\lambda_*$ for small
+$\dd$. Apply the lemma to the occupied counts of $Y$. Write
+\[
+ p=(x,y,x+y),\qquad L=1-x-y,\qquad \rho=\dd^L,\qquad R=\dd^t .
+\]
+In particular $L\ge7/8$, $t\le1/8$ and $\rho/R\to0$. For a local index
+$v=(v_1,v_2,v_3)$ used below, the count ratio is exactly
+\[
+ N_{p+v}/N_p=\dd^{-h f_P(v)} .
+\]
+
+\paragraph{Two starting refinements.}
+Select a $p$-cell $Z$ of mass at least $1/(2N_p)$ in $Y$ that meets
+$O(D N_q/N_p)$ occupied cells at each of the two indices
+\[
+ q=p+(t,0,t),\qquad q=p+(0,t,t).
+\]
+Indeed the smaller cells at the base index have total mass at most
+$1/2$. For either refinement the expected number met by a random
+flag's base cell is $O(D N_q/N_p)$ by the mass bound at $p$ and bounded
+overlap. Markov's inequality with a large constant gives both conditions.
+
+Use \eqref{zoom} with the cell corners and widths $\dd^x,\dd^y$.
+All three flag coordinates now have modulus at most one, test shifts
+are at most $20\rho$, and test residuals are at least $\rho/H$ in
+modulus. Thus $|d|\le 2+20\rho\le22$. Give the indices of $Y$ lying in
+$Z$ equal mass, normalized to total one.
+Let $\mu,\nu$ be the resulting distributions of points and test lines.
+A fixed enlargement of any local box at index $v$ has mass at most
+\begin{equation}\label{locmass}
+ C D N_p/N_{p+v}=C D\dd^{h f_P(v)}.
+\end{equation}
+In fact the inverse change of coordinates multiplies horizontal,
+slope and sheared vertical widths by $\dd^x,\dd^y,\dd^{x+y}$ respectively,
+with the inverse image of the center as new center. Thus the pullback
+meets boundedly many cells at $p+v$. Restriction to $Z$ costs at most
+$2N_p$.
+
+For $t\le s\le L$ put $u=\dd^s$. A point ball of radius $u$ lies in
+an enlarged box of widths $(u,1,u)$. For a test-line ball of radius $u$
+around $(c',d')$, we have
+$|b-c'a-d'|\le20\rho+2u$, giving widths $(1,u,u)$ up to fixed factors.
+Hence
+\begin{equation}\label{balls}
+ m_\mu(u)\lesssim D\dd^{h F_P(s,0)},\qquad
+ m_\nu(u)\lesssim D\dd^{h F_P(0,s)} .
+\end{equation}
+These estimates hold also for any fixed enlargement of the radii.
+
+Partition point and test-line space separately into cubes of side $R$.
+Their occupied counts satisfy
+\[
+ N_\mu\lesssim D\dd^{-hF_P(t,0)},\qquad
+ N_\nu\lesssim D\dd^{-hF_P(0,t)} .
+\]
+In fact the two chosen refinements pull forward into enlarged boxes
+of widths $(R,1,R)$ and $(1,R,R)$ respectively, by the change of
+coordinates. The first confines the point to diameter $O(R)$. The
+second confines the slope and the exact intercept to diameter $O(R)$
+by the shear condition and bounded $a$. Adding the test shifts costs
+at most $40\rho$. Each image thus meets boundedly many marginal cubes.
+
+\paragraph{Counting ordered pairs.}
+A joint cell, specified by one cube in each partition, fixes $a,b,c$
+to $O(R)$, so its mass is at most $C D\dd^{h f_P(t,t,t)}$ by
+\eqref{locmass}. Ignore joint cells whose point or line cube has
+mass less than $1/(4N_\mu)$ or $1/(4N_\nu)$, respectively. At least
+half the mass survives. In each remaining occupied joint cell take
+\emph{all} ordered pairs from its two original marginal cubes. These
+sets of pairs are disjoint and each has product mass at least
+$1/(16N_\mu N_\nu)$. Comparing with a flag in the joint cell gives
+residual at most $20\rho+8R\le28R<250R$ for every pair, since each coordinate
+changes by at most $2R$ and $|a|,|c|\le1$.
+
+Apply Lemma~\ref{hl} at $w=R$. Take
+$m$ least such that $1000R2^{-m}<\rho/H$. Then $m\ge1$ and
+$m\lesssim 1+\log(1/\dd)$. The terminal average vanishes, whereas
+the pair count gives
+\[
+ B(R)\gtrsim
+ \frac{R^{-h}\dd^{-h f_P(t,t,t)}}{D N_\mu N_\nu}
+ \gtrsim D^{-3}\dd^{-h b_P(t)} .
+\]
+
+\paragraph{The contradiction.}
+For the halving supplied by Lemma~\ref{hl} write $v=R2^{-k}$ and
+$\dd^s=\max(v,\rho)$. Then $t\le s\le L$ and $v\ge\rho/(1000H)$
+by minimality of $m$. In particular $v$ and $\dd^s$ differ by only
+a fixed factor. Inserting \eqref{balls} gives
+\[
+ B(R)\lesssim D(1+\log(1/\dd))^{3/2}\dd^{h E_P(s)} .
+\]
+The two estimates and \eqref{margin} imply
+\[
+ 1\lesssim (1+\log(1/\dd))^{3/2}
+ \dd^{h(b_P(t)+E_P(s))-4\eta}
+ \le (1+\log(1/\dd))^{3/2}\dd^{h\omega-4\eta}.
+\]
+The last expression tends to zero, which proves Lemma~\ref{gap}.
+\end{proof}
+
+\section{Minimum probabilities on all pure states}
+At a zero minimum, an amplitude error of $\sqrt\eps$ gives probability
+error $\eps$. At a positive minimum the linear term in the change of
+probability matters. We use it to pack sites in one fewer real dimension.
+
+\begin{lemma}[Local packing of smooth minima]\label{local}
+Let $n\ge1$, $\lambda>0$ and let $z_i$ be in a fixed bounded convex region in $\R^n$ and let $g_i$ have uniformly bounded first and second derivatives there. Suppose $|\nabla g_i(z_i)|\ge c>0$ and $g_i(z_j)\ge g_i(z_i)+\lambda$ for all $j\ne i$. Then their number is $O(1+\lambda^{-(n-1)/2})$.
+\end{lemma}
+\begin{proof}
+Split the sites into finitely many classes according to the direction
+of $\nabla g_i(z_i)$ so that after a rotation its last component is at
+least $c/2$ in each class. Write $z_i=(y_i,v_i)$ and divide the horizontal
+gradient by the last component to obtain a bounded vector $p_i$. With
+$\Delta z=z_j-z_i$, Taylor's inequality gives
+\[
+ \Delta v+p_i\cdot\Delta y\ge c'\lambda-C|\Delta z|^2.
+\]
+Exchanging $i,j$ gives $|\Delta v|\le C_1|\Delta y|+C_2|\Delta z|^2$.
+Subdivide space into cells of sufficiently small fixed diameter to absorb
+the quadratic term, giving $|\Delta z|\lesssim|\Delta y|$ within each cell.
+Adding the two Taylor inequalities now yields
+\[
+ (p_i-p_j)\cdot\Delta y\ge 2c'\lambda-C_3|\Delta y|^2.
+\]
+For $w_i=(C_3+1)y_i-p_i$ we get
+$(w_j-w_i)\cdot\Delta y\ge 2c'\lambda+|\Delta y|^2$.
+Thus $\Delta y\ne0$ and $|w_j-w_i|\gtrsim\sqrt\lambda$. Packing the
+bounded $w_i$ in $\R^{n-1}$ proves the claim.
+\end{proof}
+
+We will use the following consequence. Suppose real linear forms $L_i$
+have norms bounded above and bounded away from zero, and for $i\ne j$
+\begin{equation}\label{vectorpack}
+ L_i(z_j-z_i)\ge t^2-K|z_j-z_i|^2,\qquad 0<t\le1,
+\end{equation}
+where $K$ is fixed and the $z_i$ are bounded. Applying Lemma~\ref{local}
+to $g_i(z)=L_i(z-z_i)+K|z-z_i|^2$ on a common ball gives
+$O(t^{-(n-1)})$ sites. On $\F^2$ the real linear form
+$(y,z)\mapsto\Re(Uy+Vz)$ has norm $(|U|^2+|V|^2)^{1/2}$.
+
+\begin{theorem}\label{prob}
+For unit vectors in $\F^3$ let $m_S(x)=\min_{s\in S}|\ip xs|^2$. The worst minimum size of $T\subseteq S$ with
+$0\le m_T(x)-m_S(x)\le\eps$ for every unit $x$ is
+$\eps^{-3h/4+o(1)}$. The same exponent holds when required only at queries with $m_S(x)=0$.
+\end{theorem}
+\begin{proof}
+The zero-overlap construction from Theorem~\ref{flags} at a sufficiently
+large constant times $\sqrt\eps$ forces every site even at zero minima.
+For the upper bound put $d=\sqrt{\eps/2}$ and $p=3h/2$. Squared overlaps
+are $2$-Lipschitz on the unit sphere, so the greedy reduction applies
+with an $\eps/8$-net of polynomial size and margin $d^2$. It suffices to
+bound families with private queries $x_i$ satisfying
+\[
+ m_i=|\ip{x_i}{s_i}|,\qquad
+ |\ip{x_i}{s_j}|^2>m_i^2+d^2\quad(j\ne i).
+\]
+For $m_i<d$ the amplitude gap exceeds $(\sqrt2-1)d$. Within this
+subfamily every site is therefore forced at amplitude tolerance $d/4$,
+so Theorem~\ref{main} bounds its size by $d^{-p+o(1)}$.
+
+\paragraph{The quadratic comparison.}
+Group the remaining sites by a largest coordinate and use representatives
+$(a,b,1)/\sqrt N$, where $|a|,|b|\le1$ and $N=1+|a|^2+|b|^2$.
+Fix $i$ and suppress its subscript. Write the unit query as a linear
+form with coefficients $(A,B,D)$ and put
+\[
+ H=Aa+Bb+D,\qquad
+ U=\bar H A-m^2\bar a,\qquad V=\bar H B-m^2\bar b.
+\]
+Thus $|H|^2=m^2N$. For a competing site in the chart let
+$\Delta a=a_j-a$, $\Delta b=b_j-b$ and $S=|\Delta a|^2+|\Delta b|^2$.
+Expand $|H+A\Delta a+B\Delta b|^2>(m^2+d^2)N_j$ and use $N_j\ge1$
+to obtain
+\begin{equation}\label{borngap}
+ d^2+m^2S\le 2\Re(U\Delta a+V\Delta b)+|A\Delta a+B\Delta b|^2.
+\end{equation}
+
+\paragraph{Amplitudes from $1/100$ to one.}
+Put $q=\sqrt{1-m^2}$. If $q=0$ the family is a singleton. Otherwise,
+putting $W=\bar H D-m^2$, we have
+\[
+ aU+bV+W=0,\qquad
+ |U|^2+|V|^2+|W|^2=|H|^2q^2
+\]
+by expansion and the unit norm of the query. Since
+$|W|^2\le(N-1)(|U|^2+|V|^2)$, it follows that
+$mq\le\|(U,V)\|\le2q$. The last square in \eqref{borngap} is at most
+$S$, leaving a quadratic error of only $q^2S$. Hence
+\[
+ \frac{200}{q}\Re(U\Delta a+V\Delta b)
+ \ge \frac{100}{q}d^2-100qS\ge d^2-100S.
+\]
+For $m\ge1/100$ the form on the left has norm between $2$ and $400$.
+Applying \eqref{vectorpack} with $n=2h$ and $t=d$ bounds this whole
+range by $O(d^{-(2h-1)})$.
+
+\paragraph{Small positive amplitudes.}
+Split $d\le m_i<1/100$ into bands $r\le m_i<2r$ with $r=2^k d$,
+$k\ge0$. In each band $r\le|H|<4r$. One of $|A|,|B|$ is at least
+$1/5$, since otherwise $|D|\le |H|+|A|+|B|<1/2$, contradicting unit
+norm. Split into two classes and exchange axes as needed to have
+$|B|\ge1/5$. Use slope $c=-A/B$ and test line $b=ca-D/B$.
+Its vertical residual at any site in the class has modulus at least $r$,
+since the amplitude there is at least $m$ and $|B|\le1$. At its own
+site the modulus is $|H/B|\le20r$, so the test intercept differs from
+the exact intercept $b-ca$ by at most $20r$.
+
+In an occupied $R(u,w,r)$ with $u,w\le1$ and $uw=r$, write
+\[
+ a=a_*+uY,\qquad b=b_*+c_*uY+rZ,\qquad |Y|,|Z|\le1.
+\]
+Here $|c_*|\le6$ since $|c|\le5$, and
+$|u(A+Bc_*)|=u|B|\,|c_*-c|\le r$. The linear coefficients in
+\eqref{borngap} become $G=u(U+c_*V)$ and $L=rV$. They satisfy
+\begin{align*}
+ |G|&\le |H|r+m^2u(1+|c_*|)\le32r^2,\\
+ r^2/10&\le r(r/5-4r^2)\le |L|\le r(4r+4r^2)\le 5r^2 .
+\end{align*}
+The last square in \eqref{borngap} is at most
+$2r^2(|\Delta Y|^2+|\Delta Z|^2)$. Dropping $m^2S$ and multiplying
+by $5/r^2$ gives
+\[
+ \frac{10}{r^2}\Re(G\Delta Y+L\Delta Z)
+ \ge (d/r)^2-10(|\Delta Y|^2+|\Delta Z|^2).
+\]
+The form has norm at least one and bounded above uniformly in the box.
+Thus \eqref{vectorpack} gives $J\lesssim(r/d)^{2h-1}$ occupants.
+By Lemma~\ref{gap}, for every $\zeta>0$ the band has size at most
+\[
+ C_\zeta (r/d)^{2h-1}r^{-p-\zeta}\le C_\zeta d^{-p-\zeta},
+\]
+since $2h-1\le p$ and $r\ge d$. Over $\C$ we have $2h-1=p=3$, so
+only $r^{-\zeta}$ remains after cancellation. The number of bands and the
+greedy selection each cost a logarithmic factor. As $\zeta$ is arbitrary,
+the resulting upper bound is $\eps^{-3h/4+o(1)}$.
+\end{proof}
+
+For pure qutrits each setting specifies a binary rank-one test, and
+$|\ip xs|^2$ is its Born pass probability. The exponent $3/2$ counts
+settings retained from the catalogue. The theorem gives no bound on
+the number of repetitions needed to estimate a probability. Mixed
+states, nonprojective effects and a single jointly normalized
+measurement lie outside its scope.
+
+\section{Smooth reception deadlines}
+The coreset cost also describes how many simultaneous observations
+suffice to rule out reception before a smooth deadline, even if the
+deadline is given when we choose the subset.
+
+Consider the ultrastatic product with either projective plane as spatial factor and unit speed. Emit at time zero from every site of $S$.
+A receiver can collect all signals strictly before the graph of $F$
+if $A_S(x)<F(x)$ for some $x$. Otherwise we say the list blocks
+reception at $F$. If the list blocks at $F+\eps$, any uniform $\eps$ approximation blocks at $F$. 
+
+Conversely the incidence lower examples can be chosen with own maximum $\pi/2$ and next best at each private query at most $\pi/2-8\eps$. Two distinct sites are then at least $8\eps$ apart, so $A_S\ge4\eps$ everywhere by the triangle inequality. Smooth $A_S$ by averaging under the compact transitive isometry group against a smooth probability density supported on motions of displacement less than $\eps/4$. This preserves the Lipschitz bound one. Smoothness follows by translating the kernel in smooth local group sections. Multiply by $1-\eps/(4\pi)$ to get a smooth strict contraction $G$ with $\|G-A_S\|_\infty\le\eps/2$. Put $F=G-2\eps$. This positive spacelike graph blocks even at $F+\eps$. Deleting any site permits strict reception at its private query at $F$. The graph is Cauchy since spatial speed is at most one and time spans the real line along inextendible causal curves by completeness. Consequently, among lists blocking at $F+\eps$, the worst minimum
+number of retained sites needed to block at $F$ has exponent $3h/2$.
+The smooth graph can depend on the list and tolerance. We make no
+fixed-graph lower bound claim.
+
+\section*{Formalization and scope}
+The following Lean 4.36.0 declarations in the namespace
+\texttt{Projective} prove the two-field statements. For each exponent
+$p$, the formal bounds use the powers $p-\eta$ and $p+\eta$ for every
+$\eta>0$ and all sufficiently small tolerances. In particular the lower
+bounds hold at every such tolerance. These bounds do not determine endpoint constants or optimal
+logarithmic factors.
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Statement & Declaration in \texttt{SharpIncidence.lean}\\
+\hline
+Theorem~\ref{main} (three query costs) & \texttt{theorem1}\\
+Theorem~\ref{flags} (separated flags) & \texttt{theorem2}\\
+Lemma~\ref{gap} (arbitrary fixed bounds) &
+\texttt{real\_two\_radii}, \texttt{complex\_two\_radii}\\
+Theorem~\ref{prob} (both probability costs) & \texttt{theorem7}\\
+\hline
+\end{tabular}
+\end{center}
+No incidence estimate remains as a hypothesis in these declarations.
+In a local replay, Lake Comparator matched 24 targets against a
+separate statement file. Lean's default kernel, \texttt{con-ron} in
+verified mode and NanoDa each accepted the same solution export in
+isolated Linux sandboxes. These checks cover the exported proofs.
+The proofs use
+only propositional extensionality, classical choice and quotient
+soundness as axioms. The smooth reception argument, the finite-plane
+motivation and the sphere comparison lie outside this formalization.
+The finite proof above follows the formal argument with some constants
+and auxiliary steps simplified.
+
+\paragraph{Use of artificial intelligence.}
+OpenAI's ChatGPT was used extensively to develop the arguments, search
+the literature, write and revise the paper, formalize the results in
+Lean and carry out internal checks. The automated reviews and formal
+checks do not establish priority or constitute human peer review.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{ahv} P. K. Agarwal, S. Har-Peled and K. R. Varadarajan. Approximating extent measures of points. J. ACM 51 (2004), 606--635.
+\bibitem{bms} A. Bishnoi, S. Mattheus and J. Schillewaert. Minimal multiple blocking sets. Electron. J. Combin. 25 (2018), P4.66. \url{https://doi.org/10.37236/7810}.
+\bibitem{cpz} A. Cohen, C. Pohoata and D. Zakharov. Lower bounds for incidences. Invent. Math. 240 (2025), 1045--1118. \url{https://doi.org/10.1007/s00222-025-01331-2}. Numbering follows \url{https://arxiv.org/abs/2409.07658}.
+\bibitem{poh} C. Pohoata. The sharp exponent for the minimal distance problem. \url{https://arxiv.org/abs/2607.20422v2}, 2026.
+\bibitem{match} Z. Hunter, C. Pohoata, J. Verstraete and S. Zhang. Large point-line matchings and small Nikodym sets. \url{https://arxiv.org/abs/2601.19879}, 2026.
+\bibitem{or} T. Orponen and A. Rutar. Visibility problem in the plane. \url{https://arxiv.org/abs/2606.06965v2}, 2026.
+\bibitem{pv} E. Park and A. Vigneron. Optimal coresets for hyperbolic farthest-point queries via ideal-boundary envelopes. \url{https://arxiv.org/abs/2610.01130v2}, 2026.
+\bibitem{tz} S. Tammen and L. Zhang. Incidence estimates for tubes in complex space. J. Fractal Geom. 13 (2026), 207--240. \url{https://doi.org/10.4171/JFG/185}.
+\end{thebibliography}
+\end{document}

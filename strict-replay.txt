@@ -1,0 +1,243 @@
+checking Shift
+'Projective.Shift.box_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Shift.TestData.no_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Shift.separated_to_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Shift.unit_family_to_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Shift.metric_to_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking RayLocal
+checking RayChain
+checking RayChord
+checking RaySlope
+checking RayForward
+checking RaySum
+checking RayPair
+checking Ray
+checking RayNear
+checking RaySegment
+checking Cells
+checking Select
+checking CellsBranch
+checking Conflict
+checking Scale
+'Projective.absorb_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.flag_upper_of_test_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Incidence
+checking Thin
+checking Model
+checking Greedy
+'Projective.Greedy.greedy_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Greedy.greedy_cover_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Cover
+'Projective.Cover.uniform_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Upper
+'Projective.upper_of_small_nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.PolynomialNets.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.upper_of_polynomial_nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Packing
+'Projective.Packing.vertical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Packing.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Packing.grid_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Packing.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Nets
+'Projective.Nets.common_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.amp_polynomial_nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.born_polynomial_nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.far_polynomial_nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Forcing
+checking Bands
+'Projective.Bands.dyadic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Bands.small_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Bands.sum_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.born_isolation_of_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Sparse
+checking Zoom
+checking Project
+'Projective.Project.finite_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.amp_isolation_of_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.far_isolation_of_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.amp_upper_of_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.far_upper_of_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking ChartCost
+checking Small
+checking ScaledBox
+checking ScaledGap
+checking Gbound
+checking VectorPack
+'Projective.Packing.vector_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking PairPack
+checking BoxPack
+checking Frames
+checking Away
+checking Cyclo
+'Projective.CM.cyclo_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking CM
+'Projective.CM.scaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.residual_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.residual_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.distinguished_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.residual_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking CMFlags
+'Projective.CM.scaleGap_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.raw_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.normal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.unit_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Lift
+'Projective.Lift.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Lift.unit_family_to_sites_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Lift.unit_family_to_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Lower
+checking Count
+'Projective.CM.CountAtDegree.flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.count_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.choose_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.UnboundedCounts.flagLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking BasisCount
+'Projective.CM.doubled_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.common_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.count_of_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.BasisAtDegree.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.UnboundedBases.flagLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking TotallyReal
+'Projective.CM.real_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.RealLower.basis_of_totally_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.RealLower.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking RealLower
+'Projective.RealLower.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.RealLower.BasisAtDegree.flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.RealLower.count_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.RealLower.flagLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking CMField
+'Projective.CM.sum_embedding_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.trace_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.trace_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.norm_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.CM.field_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Transfer
+checking Reverse
+checking AffineModel
+checking Affine
+'Projective.line_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Affine.equation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.affine_lower_of_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.affine_isolation_of_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking AffineNet
+'Projective.AffineNet.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.AffineNet.uniform_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.affine_polynomial_nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Equivalence
+checking ComplexResults
+'Projective.complex_flags_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.complex_catalogue_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Results
+'Projective.from_incidence_and_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Combine
+checking BandProof
+'Projective.from_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Coarse
+checking Rough
+checking Bounds
+'Projective.real_upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.complex_upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Gap
+checking SparseAt
+checking RoughAt
+checking Density
+checking Profiles
+checking Rich
+checking ScaleCells
+checking Balanced
+checking AllCells
+checking LogCells
+checking Uniform
+checking CellsRay
+checking Failure
+checking Heavy
+checking CellsN
+checking LogGap
+checking CellsLocal
+checking Cutoff
+'Projective.HighLow.translate_residuals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.HighLow.eta_mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.HighLow.eta_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Translate
+checking Energy
+checking Shells
+checking GridMeasures
+checking LineCount
+checking Estimate
+checking CellsStep
+checking CellsRaw
+checking OneStep
+checking Dyadic
+checking RoundInput
+checking Marginal
+checking Radii
+checking Mesh
+checking Stability
+checking Round
+'Projective.Mesh.grid_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Lattice
+'Projective.from_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Wide
+checking SharpIncidence
+checking ProjectiveSolution
+'Projective.flags_iff_farthest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.flags_iff_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.flags_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.affine_of_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.flags_bands_iff_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.complex_flags_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.complex_catalogue_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.real_flags_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.real_catalogue_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.projective_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.flags_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.probability_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.real_upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.complex_upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.from_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.from_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.from_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.real_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.complex_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.theorem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.real_two_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.complex_two_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Radius
+checking FiniteSteps
+'Projective.HighLow.kernel_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.HighLow.shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.HighLow.radius_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Branching.select_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projective.Branching.submodularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking ProjectiveChallenge
+ProjectiveChallenge.lean:119:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:123:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:127:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:131:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:135:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:140:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:143:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:167:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:170:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:176:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:179:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:183:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:287:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:290:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:293:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:297:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:301:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:305:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:308:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:311:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:314:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:317:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:333:8: warning: declaration uses `sorry`
+ProjectiveChallenge.lean:336:8: warning: declaration uses `sorry`
+Built 102 strict proof modules plus one statement module.

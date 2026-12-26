@@ -1,0 +1,16 @@
+name = "projective"
+version = "0.3.0"
+defaultTargets = ["ProjectiveProof", "ProjectiveChallenge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "ProjectiveProof"
+roots = ["Affine", "AffineModel", "AffineNet", "AllCells", "Away", "Balanced", "BandProof", "Bands", "BasisCount", "Bounds", "BoxPack", "CM", "CMField", "CMFlags", "Cells", "CellsBranch", "CellsLocal", "CellsN", "CellsRaw", "CellsRay", "CellsStep", "ChartCost", "Coarse", "Combine", "ComplexResults", "Conflict", "Count", "Cover", "Cutoff", "Cyclo", "Density", "Dyadic", "Energy", "Equivalence", "Estimate", "Failure", "FiniteSteps", "Forcing", "Frames", "Gap", "Gbound", "Greedy", "GridMeasures", "Heavy", "Incidence", "Lattice", "Lift", "LineCount", "LogCells", "LogGap", "Lower", "Marginal", "Mesh", "Model", "Nets", "OneStep", "Packing", "PairPack", "Profiles", "Project", "ProjectiveSolution", "Radii", "Radius", "Ray", "RayChain", "RayChord", "RayForward", "RayLocal", "RayNear", "RayPair", "RaySegment", "RaySlope", "RaySum", "RealLower", "Results", "Reverse", "Rich", "Rough", "RoughAt", "Round", "RoundInput", "Scale", "ScaleCells", "ScaledBox", "ScaledGap", "Select", "SharpIncidence", "Shells", "Shift", "Small", "Sparse", "SparseAt", "Stability", "Thin", "TotallyReal", "Transfer", "Translate", "Uniform", "Upper", "VectorPack", "Wide", "Zoom"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "ProjectiveChallenge"
